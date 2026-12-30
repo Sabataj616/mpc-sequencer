@@ -18,6 +18,9 @@ function App() {
   const audioCtxRef = useRef(null);
   const buffersRef = useRef({}); // Stores all 4 pre-decoded sounds in memory
   const [activePad, setActivePad] = useState(null); // Lights up the pad when hit
+  const [grid, setGrid] = useState(
+    Array.from({ length: 4 }, () => Array(16).fill(false))
+  );
 
   // Helper to initialize AudioContext and pre-load all 4 audio buffers once
   const loadSounds = async () => {
@@ -119,6 +122,13 @@ function App() {
           );
         })}
       </div>
+      {grid.map((row, rowIndex) => (
+        <div key={rowIndex} style={{ display: "flex", gap: "4px" }}>
+          {row.map((isActive, colIndex) => (
+            <button key={colIndex}>{colIndex + 1}</button>
+          ))}
+        </div>
+      ))}
     </div>
   );
 }
